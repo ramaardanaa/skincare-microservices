@@ -8,8 +8,8 @@ TOKEN=$(curl -sk https://localhost/api/auth/login -H 'content-type: application/
 OUT=$(mktemp)
 load() { : > "$OUT"; while :; do curl -sk -m 5 -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $TOKEN" https://localhost/api/products >> "$OUT" || true; sleep 0.05; done; }
 begin() { load & LOAD=$!; sleep 2; }
-finish() { sleep 2; kill $LOAD; wait $LOAD 2>/dev/null || true; echo "   $(wc -l < "$OUT") request, $(grep -vc '^200$' "$OUT" || true) gagal"; }
-healthy() { docker ps -q -f "label=com.docker.swarm.service.name=$S" -f health=healthy | wc -l; }
+finish() { sleep 2; kill $LOAD; wait $LOAD 2>/dev/null || true; echo "   $(wc -l < "$OUT" | tr -d ' ') request, $(grep -vc '^200$' "$OUT" || true) gagal"; }
+healthy() { docker ps -q -f "label=com.docker.swarm.service.name=$S" -f health=healthy | wc -l | tr -d ' '; }
 
 echo "S1 Self-healing: satu container product-service dimatikan paksa"
 begin; T=$(date +%s); docker kill "$(docker ps -q -f label=com.docker.swarm.service.name=$S | head -1)" >/dev/null; sleep 1

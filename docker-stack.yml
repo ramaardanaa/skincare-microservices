@@ -154,7 +154,7 @@ services:
     image: ghcr.io/google/cadvisor:0.61.1
     command: ['--containerd=${CONTAINERD_SOCK:-/run/containerd/containerd.sock}', --docker_only=true, --housekeeping_interval=10s]
     networks: [monitoring]
-    volumes: ['/:/rootfs:ro', '/var/run:/var/run:ro', '/sys:/sys:ro', '/var/lib/docker:/var/lib/docker:ro']
+    volumes: ['/:/rootfs:ro', '/var/run/docker.sock:/var/run/docker.sock:ro', '${CONTAINERD_SOCK:-/run/containerd/containerd.sock}:${CONTAINERD_SOCK:-/run/containerd/containerd.sock}:ro', '/sys:/sys:ro', '/var/lib/docker:/var/lib/docker:ro']
     deploy: { mode: global, endpoint_mode: dnsrr }
 
   prometheus:                   # mengumpulkan metrik
