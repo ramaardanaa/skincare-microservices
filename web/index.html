@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RawatKulit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f7f5f6;color:#2b2530}
+header{display:flex;gap:14px;align-items:center;padding:14px 24px;background:#6b2e4f;color:#fff}h1{font-size:19px;margin:0;flex:1}
+main{max-width:1040px;margin:22px auto;padding:0 20px}h2{font-size:17px;margin:22px 0 10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.card{background:#fff;border:1px solid #e2dade;border-radius:10px;padding:16px}
+.card b{display:block}.price{font-size:19px;font-weight:650;margin:6px 0 2px}small{color:#756b72}
+button{border:1px solid #6b2e4f;background:#6b2e4f;color:#fff;border-radius:7px;padding:6px 14px;font:inherit;cursor:pointer}button.alt{background:#fff;color:#6b2e4f}
+.card button{margin-top:10px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2dade}td,th{text-align:left;padding:9px 12px;border-bottom:1px solid #eee6ea}
+.s{font-weight:600}.MENUNGGU_PEMBAYARAN{color:#a35a00}.DIBAYAR{color:#1f6fb2}.DIKIRIM{color:#23794a}
+form{max-width:330px;margin:70px auto;display:grid;gap:10px}input{padding:9px;border:1px solid #bbb;border-radius:7px;font:inherit}
+#toast{position:fixed;right:20px;bottom:20px;background:#2b2530;color:#fff;padding:12px 18px;border-radius:9px;opacity:0;transition:opacity .3s}#toast.on{opacity:1}
+</style>
+<header><h1>RawatKulit</h1><span id="who"></span><button id="out" class="alt" hidden>Keluar</button></header>
+<form id="login" class="card"><h2 style="margin:0">Masuk atau daftar</h2><input name="username" placeholder="Username" required><input name="password" type="password" placeholder="Password" required>
+<button name="act" value="login">Masuk</button><button name="act" value="register" class="alt">Daftar akun baru</button><small id="err"></small></form>
+<main id="app" hidden><h2>Katalog</h2><div class="grid" id="products"></div><h2>Pesanan</h2>
+<table><thead><tr><th>No</th><th>Produk</th><th>Jumlah</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="orders"></tbody></table></main><div id="toast"></div>
+<script>
+const rp=n=>'Rp'+n.toLocaleString('id-ID'),el=(t,x='',c='')=>Object.assign(document.createElement(t),{textContent:x,className:c});
+const api=async(path,body)=>{const r=await fetch('/api/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});const d=await r.json();if(!r.ok)throw Error(d.error);return d};
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),6000)};
+const btn=(t,f)=>{const b=el('button',t);b.onclick=()=>f().catch(e=>say(e.message));return b};
+let role;
+login.onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(login));try{if(e.submitter.value==='register')await api('auth/register',f);const u=await api('auth/login',f);role=u.role;who.textContent=u.username+' ('+u.role+')';open_()}catch(x){err.textContent=x.message}};
+out.onclick=async()=>{await api('auth/logout',{});location.reload()};
+function open_(){login.style.display='none';app.hidden=out.hidden=false;refresh();connect()}
+async function refresh(){
+  products.replaceChildren(...(await api('products')).map(p=>{const c=el('div','','card');c.append(el('b',p.name),el('div',rp(p.price),'price'),el('small','Stok '+p.stock),el('br'));if(role!=='admin')c.append(btn('Beli',()=>api('orders',{productId:p.id,qty:1})));return c}));
+  orders.replaceChildren(...(await api('orders')).map(o=>{const r=el('tr'),a=el('td');[o.id,o.product,o.qty,rp(o.total)].forEach(x=>r.append(el('td',x)));r.append(el('td',o.status.replace('_',' '),'s '+o.status),a);
+    if(role!=='admin'&&o.status==='MENUNGGU_PEMBAYARAN')a.append(btn('Bayar',()=>api('payments',{orderId:o.id,method:'qris'})));if(role==='admin'&&o.status==='DIBAYAR')a.append(btn('Kirim',()=>api(`orders/${o.id}/ship`,{})));return r}));
+}
+function connect(){const ws=new WebSocket(`wss://${location.host}/ws`);ws.onmessage=e=>{const o=JSON.parse(e.data);say(`Pesanan #${o.id}: ${o.status.replace('_',' ')}`);refresh()};ws.onopen=refresh;ws.onclose=()=>setTimeout(connect,2000)}
+</script></html>

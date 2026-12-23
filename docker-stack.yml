@@ -1,0 +1,211 @@
+# RawatKulit: 13 service, 15 container. Jalankan lewat ./scripts/up.sh
+
+x-deploy: &deploy
+  endpoint_mode: dnsrr            # nama service langsung menunjuk ke IP container
+  restart_policy: { delay: 2s }   # container yang mati dihidupkan lagi oleh Swarm
+  update_config: { order: start-first, failure_action: rollback }
+
+services:
+  # ---------- API Gateway ----------
+  traefik:
+    image: traefik:v3.6
+    command:
+      - --providers.swarm.exposedByDefault=false
+      - --providers.swarm.network=rawatkulit_public
+      - --providers.swarm.refreshSeconds=5
+      - --entrypoints.http.address=:80
+      - --entrypoints.http.http.redirections.entrypoint.to=https
+      - --entrypoints.https.address=:443
+      - --entrypoints.metrics.address=:8082
+      - --metrics.prometheus.entrypoint=metrics
+      - --serversTransport.forwardingTimeouts.dialTimeout=2s
+    ports:
+      - { target: 80, published: 80, mode: host }
+      - { target: 443, published: 443, mode: host }
+    volumes: ['/var/run/docker.sock:/var/run/docker.sock:ro']
+    networks: [public, monitoring]
+    deploy:
+      endpoint_mode: dnsrr
+      placement: { constraints: [node.role == manager] }
+
+  # ---------- Frontend ----------
+  web:
+    image: ${REGISTRY:-rawatkulit}/web:${TAG:-1.0}
+    networks: [public]
+    deploy:
+      <<: *deploy
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.web.rule: PathPrefix(`/`)
+        traefik.http.routers.web.priority: '1'   # rute lain didahulukan
+        traefik.http.routers.web.entrypoints: https
+        traefik.http.routers.web.tls: 'true'
+        traefik.http.services.web.loadbalancer.server.port: '80'
+
+  # ---------- Microservices ----------
+  auth-service:
+    image: ${REGISTRY:-rawatkulit}/auth:${TAG:-1.0}
+    init: true
+    networks: [public, internal]
+    secrets: [db_password, jwt_secret, admin_password]
+    deploy:
+      <<: *deploy
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.auth.rule: PathPrefix(`/api/auth`)
+        traefik.http.routers.auth.entrypoints: https
+        traefik.http.routers.auth.tls: 'true'
+        traefik.http.services.auth.loadbalancer.server.port: '3000'
+        # Middleware autentikasi: Traefik bertanya ke /verify sebelum meneruskan request.
+        traefik.http.middlewares.auth.forwardauth.address: http://auth-service:3000/verify
+        traefik.http.middlewares.auth.forwardauth.authResponseHeaders: X-User-Name,X-User-Role
+
+  product-service:
+    image: ${REGISTRY:-rawatkulit}/product:${TAG:-1.0}
+    init: true
+    networks: [public, internal]
+    secrets: [db_password]
+    deploy:
+      <<: *deploy
+      replicas: 2
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.product.rule: PathPrefix(`/api/products`)
+        traefik.http.routers.product.entrypoints: https
+        traefik.http.routers.product.tls: 'true'
+        traefik.http.routers.product.middlewares: auth@swarm
+        traefik.http.services.product.loadbalancer.server.port: '3000'
+        # Container yang tidak sehat dikeluarkan dari pembagian request.
+        traefik.http.services.product.loadbalancer.healthcheck.path: /health
+        traefik.http.services.product.loadbalancer.healthcheck.interval: 2s
+
+  order-service:
+    image: ${REGISTRY:-rawatkulit}/order:${TAG:-1.0}
+    init: true
+    networks: [public, internal]
+    secrets: [db_password]
+    deploy:
+      <<: *deploy
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.order.rule: PathPrefix(`/api/orders`)
+        traefik.http.routers.order.entrypoints: https
+        traefik.http.routers.order.tls: 'true'
+        traefik.http.routers.order.middlewares: auth@swarm
+        traefik.http.services.order.loadbalancer.server.port: '3000'
+
+  payment-service:
+    image: ${REGISTRY:-rawatkulit}/payment:${TAG:-1.0}
+    init: true
+    networks: [public, internal]
+    deploy:
+      <<: *deploy
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.payment.rule: PathPrefix(`/api/payments`)
+        traefik.http.routers.payment.entrypoints: https
+        traefik.http.routers.payment.tls: 'true'
+        traefik.http.routers.payment.middlewares: auth@swarm
+        traefik.http.services.payment.loadbalancer.server.port: '3000'
+
+  notification-service:
+    image: ${REGISTRY:-rawatkulit}/notification:${TAG:-1.0}
+    init: true
+    networks: [public, internal]
+    deploy:
+      <<: *deploy
+      replicas: 2
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.notification.rule: Path(`/ws`)
+        traefik.http.routers.notification.entrypoints: https
+        traefik.http.routers.notification.tls: 'true'
+        traefik.http.routers.notification.middlewares: auth@swarm
+        traefik.http.services.notification.loadbalancer.server.port: '3000'
+
+  # ---------- Redis ----------
+  redis:                        # cache katalog dan Pub/Sub status pesanan
+    image: redis:8-alpine
+    command: [redis-server, --save, '']   # isinya sementara, tidak perlu disimpan ke disk
+    networks: [internal]
+    deploy: *deploy
+
+  # ---------- Database ----------
+  postgres:
+    image: postgres:17-alpine
+    networks: [internal]
+    secrets: [db_password]
+    environment: { POSTGRES_PASSWORD_FILE: /run/secrets/db_password }
+    configs: [{ source: init_sql, target: /docker-entrypoint-initdb.d/init.sql }]
+    volumes: ['postgres:/var/lib/postgresql/data']
+    deploy:
+      endpoint_mode: dnsrr
+      placement: { constraints: [node.role == manager] }   # data tersimpan di node ini
+
+  # ---------- Monitoring ----------
+  node-exporter:                # metrik host, satu per node
+    image: prom/node-exporter:v1.9.1
+    command: [--path.rootfs=/host]
+    networks: [monitoring]
+    volumes: ['/:/host:ro']
+    deploy: { mode: global, endpoint_mode: dnsrr }
+
+  cadvisor:                     # metrik container, satu per node
+    image: ghcr.io/google/cadvisor:0.61.1
+    command: ['--containerd=${CONTAINERD_SOCK:-/run/containerd/containerd.sock}', --docker_only=true, --housekeeping_interval=10s]
+    networks: [monitoring]
+    volumes: ['/:/rootfs:ro', '/var/run:/var/run:ro', '/sys:/sys:ro', '/var/lib/docker:/var/lib/docker:ro']
+    deploy: { mode: global, endpoint_mode: dnsrr }
+
+  prometheus:                   # mengumpulkan metrik
+    image: prom/prometheus:v3.5.0
+    networks: [monitoring]
+    configs: [{ source: prometheus, target: /etc/prometheus/prometheus.yml }]
+    volumes: ['prometheus:/prometheus']
+    deploy:
+      endpoint_mode: dnsrr
+      placement: { constraints: [node.role == manager] }
+
+  grafana:                      # menampilkan metrik
+    image: grafana/grafana:12.2.0
+    networks: [monitoring, public]
+    secrets: [grafana_password]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_SERVER_ROOT_URL: '%(protocol)s://%(domain)s/grafana/'
+      GF_SERVER_SERVE_FROM_SUB_PATH: 'true'
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+    configs:
+      - { source: grafana_ds, target: /etc/grafana/provisioning/datasources/ds.yml }
+      - { source: grafana_provider, target: /etc/grafana/provisioning/dashboards/p.yml }
+      - { source: grafana_dash, target: /etc/dashboards/rawatkulit.json }
+    deploy:
+      <<: *deploy
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.grafana.rule: PathPrefix(`/grafana`)
+        traefik.http.routers.grafana.entrypoints: https
+        traefik.http.routers.grafana.tls: 'true'
+        traefik.http.services.grafana.loadbalancer.server.port: '3000'
+
+networks:
+  public: { driver: overlay, attachable: true }       # Traefik ke service
+  internal: { driver: overlay, internal: true }       # antar service dan database
+  monitoring: { driver: overlay, attachable: true }
+
+volumes:
+  postgres:
+  prometheus:
+
+configs:
+  init_sql: { file: ./config/init.sql }
+  prometheus: { file: ./config/prometheus.yml }
+  grafana_ds: { file: ./config/grafana-datasource.yml }
+  grafana_provider: { file: ./config/grafana-provider.yml }
+  grafana_dash: { file: ./config/grafana-dashboard.json }
+
+secrets:
+  db_password: { file: ./.secrets/db_password }
+  jwt_secret: { file: ./.secrets/jwt_secret }
+  admin_password: { file: ./.secrets/admin_password }
+  grafana_password: { file: ./.secrets/grafana_password }

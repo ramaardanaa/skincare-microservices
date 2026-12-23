@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000"><rect width="1000" height="1000" fill="#fff"/>
+<rect x="290" y="12" width="420" height="54" rx="8" fill="#fdf3ea" stroke="#b4541a" stroke-width="1.6" />
+<g transform="translate(316.0,25.0) scale(1.1666666666666667)" fill="none" stroke="#b4541a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</g>
+<text x="520" y="35" font-family="Inter" font-size="16" fill="#1f2937" font-weight="700" text-anchor="middle">Browser pelanggan dan admin</text>
+<text x="520" y="55" font-family="Inter" font-size="14" fill="#1f2937" font-weight="400" text-anchor="middle">menjalankan halaman toko (frontend)</text>
+<rect x="10" y="96" width="980" height="826" rx="12" fill="#fbfbfa" stroke="#4b5563" stroke-width="1.8" stroke-dasharray="9 5"/>
+<text x="34" y="122" font-family="Inter" font-size="15" fill="#374151" font-weight="700" text-anchor="start">Docker Swarm: 13 service, 15 container</text>
+<polyline points="360,66 360,136" fill="none" stroke="#b4541a" stroke-width="2.2"/>
+<polygon points="360,136 354.5,126 365.5,126" fill="#b4541a"/>
+<polygon points="360,66 354.5,76 365.5,76" fill="#b4541a"/>
+<text x="328" y="86" font-family="Inter" font-size="14" fill="#b4541a" font-weight="600" text-anchor="end">buka halaman toko</text>
+<circle cx="343" cy="81" r="11" fill="#b4541a"/>
+<text x="343" y="86" font-family="Inter" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<polyline points="640,66 640,136" fill="none" stroke="#1f7a4d" stroke-width="2.2"/>
+<polygon points="640,136 634.5,126 645.5,126" fill="#1f7a4d"/>
+<polygon points="640,66 634.5,76 645.5,76" fill="#1f7a4d"/>
+<text x="672" y="86" font-family="Inter" font-size="14" fill="#1f7a4d" font-weight="600" text-anchor="start">panggil /api dan /ws</text>
+<circle cx="657" cy="81" r="11" fill="#1f7a4d"/>
+<text x="657" y="86" font-family="Inter" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<rect x="30" y="136" width="940" height="72" rx="8" fill="#e3eef9" stroke="#2563a8" stroke-width="2" />
+<g transform="translate(318.0,143.0) scale(1.1666666666666667)" fill="none" stroke="#2563a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />
+</g>
+<text x="510" y="163" font-family="Inter" font-size="18" fill="#1f2937" font-weight="700" text-anchor="middle">Traefik: API Gateway (port 443)</text>
+<rect x="300" y="175" width="400" height="26" rx="13" fill="#fff" stroke="#2563a8" stroke-width="1.4" />
+<text x="500" y="193" font-family="Inter" font-size="14" fill="#2563a8" font-weight="600" text-anchor="middle">middleware autentikasi (ForwardAuth)</text>
+<rect x="22" y="256" width="188" height="406" rx="10" fill="#fdf3ea" stroke="#e0a77c" stroke-width="1.4" />
+<rect x="216" y="256" width="760" height="406" rx="10" fill="#f3faf6" stroke="#9cc9b1" stroke-width="1.4" />
+<text x="98" y="277" font-family="Inter" font-size="14" fill="#b4541a" font-weight="700" text-anchor="start">FRONTEND</text>
+<circle cx="192" cy="272" r="11" fill="#b4541a"/>
+<text x="192" y="277" font-family="Inter" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="486" y="277" font-family="Inter" font-size="14" fill="#1f7a4d" font-weight="700" text-anchor="start">BACKEND</text>
+<circle cx="570" cy="272" r="11" fill="#1f7a4d"/>
+<text x="570" y="277" font-family="Inter" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<polyline points="90,208 90,320" fill="none" stroke="#b4541a" stroke-width="2.2"/>
+<polygon points="90,320 84.5,310 95.5,310" fill="#b4541a"/>
+<text x="98" y="240" font-family="Inter" font-size="14" fill="#b4541a" font-weight="600" text-anchor="start">/</text>
+<rect x="30" y="320" width="172" height="114" rx="8" fill="#fff" stroke="#b4541a" stroke-width="1.6" />
+<g transform="translate(102.0,330.0) scale(1.1666666666666667)" fill="none" stroke="#b4541a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+  <path d="M14 4v4" />
+  <path d="M18 4v4" />
+  <path d="M2 8h20" />
+</g>
+<text x="116.0" y="380" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">web</text>
+<text x="116.0" y="401" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">halaman toko</text>
+<text x="116.0" y="420" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">(Nginx)</text>
+<polyline points="282,208 282,320" fill="none" stroke="#1f7a4d" stroke-width="2.2"/>
+<polygon points="282,320 276.5,310 287.5,310" fill="#1f7a4d"/>
+<text x="290" y="240" font-family="Inter" font-size="14" fill="#1f7a4d" font-weight="600" text-anchor="start">/api/auth</text>
+<rect x="222" y="320" width="172" height="114" rx="8" fill="#fff" stroke="#1f7a4d" stroke-width="1.6" />
+<g transform="translate(294.0,330.0) scale(1.1666666666666667)" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="16" r="1" />
+  <rect x="3" y="10" width="18" height="12" rx="2" />
+  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+</g>
+<text x="308.0" y="380" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">auth-service</text>
+<text x="308.0" y="401" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">daftar, login,</text>
+<text x="308.0" y="420" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">cek token</text>
+<polyline points="474,208 474,313" fill="none" stroke="#1f7a4d" stroke-width="2.2"/>
+<polygon points="474,313 468.5,303 479.5,303" fill="#1f7a4d"/>
+<text x="482" y="240" font-family="Inter" font-size="14" fill="#1f7a4d" font-weight="600" text-anchor="start">/api/products</text>
+<rect x="421" y="313" width="172" height="114" rx="8" fill="#fff" stroke="#1f7a4d" stroke-width="1.6" />
+<rect x="414" y="320" width="172" height="114" rx="8" fill="#fff" stroke="#1f7a4d" stroke-width="1.6" />
+<g transform="translate(486.0,330.0) scale(1.1666666666666667)" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</g>
+<text x="500.0" y="380" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">product-service</text>
+<text x="500.0" y="401" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">katalog</text>
+<text x="500.0" y="420" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">dan stok</text>
+<rect x="560" y="303" width="38" height="23" rx="11" fill="#1f7a4d"/>
+<text x="579" y="320" font-family="Inter" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">×2</text>
+<polyline points="666,208 666,320" fill="none" stroke="#1f7a4d" stroke-width="2.2"/>
+<polygon points="666,320 660.5,310 671.5,310" fill="#1f7a4d"/>
+<text x="674" y="240" font-family="Inter" font-size="14" fill="#1f7a4d" font-weight="600" text-anchor="start">/api/orders</text>
+<rect x="606" y="320" width="172" height="114" rx="8" fill="#fff" stroke="#1f7a4d" stroke-width="1.6" />
+<g transform="translate(678.0,330.0) scale(1.1666666666666667)" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" />
+</g>
+<text x="692.0" y="380" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">order-service</text>
+<text x="692.0" y="401" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">pesanan dan</text>
+<text x="692.0" y="420" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">statusnya</text>
+<polyline points="832,208 832,320" fill="none" stroke="#1f7a4d" stroke-width="2.2"/>
+<polygon points="832,320 826.5,310 837.5,310" fill="#1f7a4d"/>
+<text x="840" y="240" font-family="Inter" font-size="14" fill="#1f7a4d" font-weight="600" text-anchor="start">/api/payments</text>
+<rect x="798" y="320" width="172" height="114" rx="8" fill="#fff" stroke="#1f7a4d" stroke-width="1.6" />
+<g transform="translate(870.0,330.0) scale(1.1666666666666667)" fill="none" stroke="#1f7a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" />
+</g>
+<text x="884.0" y="380" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">payment-service</text>
+<text x="884.0" y="401" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">simulasi</text>
+<text x="884.0" y="420" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">pembayaran</text>
+<polyline points="362,320 362,208" fill="none" stroke="#2563a8" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polygon points="362,208 356.5,218 367.5,218" fill="#2563a8"/>
+<polygon points="362,320 356.5,310 367.5,310" fill="#2563a8"/>
+<text x="370" y="240" font-family="Inter" font-size="13" fill="#2563a8" font-weight="600" text-anchor="start">/verify</text>
+<polyline points="606,408 593,408" fill="none" stroke="#1f7a4d" stroke-width="2.2"/>
+<polygon points="593,408 603,402.5 603,413.5" fill="#1f7a4d"/>
+<polyline points="798,408 778,408" fill="none" stroke="#1f7a4d" stroke-width="2.2"/>
+<polygon points="778,408 788,402.5 788,413.5" fill="#1f7a4d"/>
+<text x="588" y="458" font-family="Inter" font-size="13" fill="#1f7a4d" font-weight="600" text-anchor="middle">kurangi stok</text>
+<text x="788" y="458" font-family="Inter" font-size="13" fill="#1f7a4d" font-weight="600" text-anchor="middle">sudah dibayar</text>
+<rect x="222" y="530" width="338" height="114" rx="14" fill="#fff" stroke="#6b7280" stroke-width="1.6" />
+<g transform="translate(377.0,540.0) scale(1.1666666666666667)" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</g>
+<text x="391" y="590" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<text x="391" y="611" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">database terpisah per service:</text>
+<text x="391" y="630" font-family="Inter" font-size="14" fill="#374151" font-weight="600" text-anchor="middle">auth · product · orders</text>
+<rect x="606" y="530" width="140" height="114" rx="8" fill="#fff" stroke="#b3264a" stroke-width="1.6" />
+<g transform="translate(662.0,540.0) scale(1.1666666666666667)" fill="none" stroke="#b3264a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+</g>
+<text x="676.0" y="590" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">Redis</text>
+<text x="676.0" y="611" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">cache katalog</text>
+<text x="676.0" y="630" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">dan Pub/Sub</text>
+<rect x="787" y="523" width="184" height="114" rx="8" fill="#fff" stroke="#7a3fb0" stroke-width="1.6" />
+<rect x="780" y="530" width="184" height="114" rx="8" fill="#fff" stroke="#7a3fb0" stroke-width="1.6" />
+<g transform="translate(858.0,540.0) scale(1.1666666666666667)" fill="none" stroke="#7a3fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</g>
+<text x="872.0" y="590" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="middle">notification-service</text>
+<text x="872.0" y="611" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">kirim status pesanan</text>
+<text x="872.0" y="630" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="middle">ke browser</text>
+<rect x="938" y="513" width="38" height="23" rx="11" fill="#7a3fb0"/>
+<text x="957" y="530" font-family="Inter" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">×2</text>
+<polyline points="282,434 282,530" fill="none" stroke="#6b7280" stroke-width="2.2"/>
+<polygon points="282,530 276.5,520 287.5,520" fill="#6b7280"/>
+<polyline points="474,434 474,530" fill="none" stroke="#6b7280" stroke-width="2.2"/>
+<polygon points="474,530 468.5,520 479.5,520" fill="#6b7280"/>
+<polyline points="640,434 640,476 506,476 506,530" fill="none" stroke="#6b7280" stroke-width="2.2"/>
+<polygon points="506,530 500.5,520 511.5,520" fill="#6b7280"/>
+<polyline points="536,434 536,512 650,512 650,530" fill="none" stroke="#b3264a" stroke-width="2.2"/>
+<polygon points="650,530 644.5,520 655.5,520" fill="#b3264a"/>
+<text x="594" y="505" font-family="Inter" font-size="13" fill="#b3264a" font-weight="600" text-anchor="middle">cache katalog</text>
+<polyline points="700,434 700,530" fill="none" stroke="#b3264a" stroke-width="2.2"/>
+<polygon points="700,530 694.5,520 705.5,520" fill="#b3264a"/>
+<text x="708" y="508" font-family="Inter" font-size="13" fill="#b3264a" font-weight="600" text-anchor="start">status berubah</text>
+<polyline points="746,600 780,600" fill="none" stroke="#b3264a" stroke-width="2.2"/>
+<polygon points="780,600 770,594.5 770,605.5" fill="#b3264a"/>
+<polyline points="964,208 964,248 983,248 983,578 971,578" fill="none" stroke="#7a3fb0" stroke-width="2.2"/>
+<polygon points="971,578 981,572.5 981,583.5" fill="#7a3fb0"/>
+<polygon points="964,208 958.5,218 969.5,218" fill="#7a3fb0"/>
+<text x="968" y="470" font-family="Inter" font-size="14" fill="#7a3fb0" font-weight="600" text-anchor="end">/ws</text>
+<rect x="30" y="678" width="940" height="228" rx="10" fill="#eff5fb" stroke="#9dbbd8" stroke-width="1.4" />
+<text x="48" y="704" font-family="Inter" font-size="14" fill="#2563a8" font-weight="700" text-anchor="start">MONITORING</text>
+<text x="48" y="736" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="start">Prometheus juga membaca</text>
+<text x="48" y="755" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="start">metrik Traefik.</text>
+<rect x="387" y="696" width="226" height="68" rx="8" fill="#fff" stroke="#2563a8" stroke-width="1.6" />
+<g transform="translate(402.0,715.0) scale(1.25)" fill="none" stroke="#2563a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m12 14 4-4" />
+  <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+</g>
+<text x="445" y="725" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">Prometheus</text>
+<text x="445" y="747" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="start">kumpulkan metrik</text>
+<rect x="720" y="696" width="226" height="68" rx="8" fill="#fff" stroke="#2563a8" stroke-width="1.6" />
+<g transform="translate(735.0,715.0) scale(1.25)" fill="none" stroke="#2563a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="m19 9-5 5-4-4-3 3" />
+</g>
+<text x="778" y="725" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">Grafana</text>
+<text x="778" y="747" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="start">tampilan /grafana</text>
+<rect x="150" y="818" width="226" height="68" rx="8" fill="#fff" stroke="#2563a8" stroke-width="1.6" />
+<g transform="translate(165.0,837.0) scale(1.25)" fill="none" stroke="#2563a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" />
+</g>
+<text x="208" y="847" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">node-exporter</text>
+<text x="208" y="869" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="start">metrik host</text>
+<rect x="638" y="818" width="226" height="68" rx="8" fill="#fff" stroke="#2563a8" stroke-width="1.6" />
+<g transform="translate(653.0,837.0) scale(1.25)" fill="none" stroke="#2563a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z" />
+  <path d="M10 21.9V14L2.1 9.1" />
+  <path d="m10 14 11.9-6.9" />
+  <path d="M14 19.8v-8.1" />
+  <path d="M18 17.5V9.4" />
+</g>
+<text x="696" y="847" font-family="Inter" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">cAdvisor</text>
+<text x="696" y="869" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="start">metrik container</text>
+<polyline points="720,730 613,730" fill="none" stroke="#2563a8" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polygon points="613,730 623,724.5 623,735.5" fill="#2563a8"/>
+<polyline points="440,764 440,852 376,852" fill="none" stroke="#2563a8" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polygon points="376,852 386,846.5 386,857.5" fill="#2563a8"/>
+<polyline points="560,764 560,852 638,852" fill="none" stroke="#2563a8" stroke-width="2.2" stroke-dasharray="6 4"/>
+<polygon points="638,852 628,846.5 628,857.5" fill="#2563a8"/>
+<line x1="20" x2="54" y1="948" y2="948" stroke="#b4541a" stroke-width="3" />
+<text x="62" y="953" font-family="Inter" font-size="15" fill="#1f2937" font-weight="400" text-anchor="start">halaman web</text>
+<line x1="173" x2="207" y1="948" y2="948" stroke="#1f7a4d" stroke-width="3" />
+<text x="215" y="953" font-family="Inter" font-size="15" fill="#1f2937" font-weight="400" text-anchor="start">REST API</text>
+<line x1="301" x2="335" y1="948" y2="948" stroke="#7a3fb0" stroke-width="3" />
+<text x="343" y="953" font-family="Inter" font-size="15" fill="#1f2937" font-weight="400" text-anchor="start">WebSocket</text>
+<line x1="442" x2="476" y1="948" y2="948" stroke="#b3264a" stroke-width="3" />
+<text x="484" y="953" font-family="Inter" font-size="15" fill="#1f2937" font-weight="400" text-anchor="start">Redis</text>
+<line x1="545" x2="579" y1="948" y2="948" stroke="#6b7280" stroke-width="3" />
+<text x="587" y="953" font-family="Inter" font-size="15" fill="#1f2937" font-weight="400" text-anchor="start">SQL</text>
+<line x1="638" x2="672" y1="948" y2="948" stroke="#2563a8" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="680" y="953" font-family="Inter" font-size="15" fill="#1f2937" font-weight="400" text-anchor="start">cek token dan metrik</text>
+<text x="20" y="983" font-family="Inter" font-size="14" fill="#374151" font-weight="400" text-anchor="start">Frontend tidak memanggil service langsung: langkah 2 selalu lewat Traefik. ×2 berarti dua container.</text>
+</svg>

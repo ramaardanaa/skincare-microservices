@@ -1,0 +1,34 @@
+$ ./scripts/test-swarm.sh
+S1 Self-healing: satu container product-service dimatikan paksa
+   kembali 2 container sehat dalam 8 detik
+   108 request, 3 gagal
+S2 Scaling: 2 -> 4 -> 2 container
+   container sehat: 4
+   286 request, 0 gagal
+S3 Rolling update product-service
+   status: completed
+   301 request, 0 gagal
+S4 Redis dimatikan paksa saat ada pesanan
+   buka katalog: HTTP 200
+   buat pesanan: HTTP 201
+   Redis hidup kembali dalam 3 detik
+
+$ ./scripts/test.sh
+PASS T01 [REST] Request tanpa login ditolak middleware autentikasi -> 3 endpoint, semua 401
+PASS T02 [REST] Daftar dan login; password salah ditolak -> login 200, password salah 401
+PASS T03 [REST] Pelanggan memalsukan header admin tetap ditolak -> 403
+PASS T04 [REST] Request terbagi ke 2 container product-service -> 10 request, 2 container
+PASS T05 [WebSocket] Koneksi tanpa login ditolak -> 401
+PASS T06 [REST antar service] Pesanan dibuat: order-service mengurangi stok di product-service -> stok 6 menjadi 5
+PASS T07 [REST antar service] 10 pembeli serentak berebut 5 stok -> 5 berhasil, 5 ditolak, stok 0
+PASS T08 [REST antar service] Pesanan orang lain tidak bisa dibayar -> 409
+PASS T09 [REST ke WebSocket] Bayar: payment -> order -> Redis -> notification -> browser -> status DIBAYAR diterima, 67 ms
+PASS T10 [REST] Pesanan yang sama tidak bisa dibayar dua kali -> 409
+PASS T11 [REST ke WebSocket] Admin mengirim pesanan, pembeli mendapat notifikasi -> pelanggan 403, admin 200, notifikasi DIKIRIM diterima
+PASS T12 [WebSocket] Notifikasi tidak bocor ke pelanggan lain -> Sari hanya menerima pesanannya sendiri
+PASS T13 [Redis Pub/Sub] Notifikasi sampai ke browser di 2 container notification-service -> 2 container, 3 browser menerima
+PASS T14 [Redis cache] Katalog dari cache, dan stok baru langsung terlihat setelah pembelian -> MISS lalu HIT, stok 48 menjadi 47
+PASS T15 [Monitoring] Metrik host dari node-exporter -> memori host 13.3%
+PASS T16 [Monitoring] Metrik container dari cAdvisor -> 13 service terpantau
+
+16/16 pengujian lulus
